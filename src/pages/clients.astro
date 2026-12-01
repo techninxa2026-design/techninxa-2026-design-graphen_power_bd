@@ -1,0 +1,133 @@
+---
+import Site from '../layouts/Site.astro';
+import RelationshipHero from '../components/RelationshipHero.astro';
+import { clientOrganisations } from '../data/client-organisations';
+import { portfolioPhotos } from '../data/portfolio-photos';
+import { projectReferences, projectSectors } from '../data/project-references';
+
+const description = 'Explore Graphene Power Engineering’s clients and completed electrical projects across banking, industry, real estate, healthcare and public infrastructure in Bangladesh.';
+---
+
+<Site title="Clients" description={description}>
+  <RelationshipHero page="Clients" description={description} photo={portfolioPhotos.substationTransformer}>
+    <Fragment slot="heading">Clients and <em>projects</em></Fragment>
+    <a class="button" href="#completed-projects">Browse completed projects</a>
+    <a class="relationship-secondary" href="#client-organisations">View client organisations</a>
+  </RelationshipHero>
+
+  <section class="wrap relationship-section" id="client-organisations" aria-labelledby="client-organisations-title">
+    <div class="relationship-heading">
+      <h2 id="client-organisations-title">Client organisations</h2>
+      <p>Organisations featured in Graphene’s company profiles and presentation.</p>
+    </div>
+    <ul class="client-logo-grid" role="list">
+      {clientOrganisations.map(client => (
+        <li class:list={['client-logo', { 'client-logo-text': !client.logo }]}>
+          {client.logo && (
+            <span class="client-mark">
+              <img
+                src={'/company/clients/' + client.logo.file}
+                alt=""
+                width={client.logo.width}
+                height={client.logo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          )}
+          <span>{client.name}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap relationship-section completed-projects" id="completed-projects" aria-labelledby="completed-projects-title">
+    <div class="relationship-heading">
+      <h2 id="completed-projects-title">Completed projects</h2>
+      <p>Project references from Graphene’s 2025 company profiles.</p>
+    </div>
+
+    <form class="project-filters" data-project-filters role="search" aria-label="Filter completed projects" hidden>
+      <label>
+        Search projects
+        <input type="search" name="query" placeholder="Client, location or equipment" />
+      </label>
+      <label>
+        Sector
+        <select name="sector">
+          <option value="">All sectors</option>
+          {Object.entries(projectSectors).map(([key, label]) => <option value={key}>{label}</option>)}
+        </select>
+      </label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <p class="project-result-count" data-project-count role="status" aria-atomic="true" hidden></p>
+    <p class="project-no-results" data-project-empty hidden>Try a different company name, location or sector.</p>
+    <div class="project-grid" id="project-results">
+      {projectReferences.map(project => (
+        <article class="project-reference" data-project-sector={project.sector}>
+          <p class="project-sector">{projectSectors[project.sector]}</p>
+          <h3>{project.organisation}</h3>
+          <p class="project-location">{project.location}</p>
+          <p>{project.scope}</p>
+          {project.contractors && (
+            <dl class="project-contractors">
+              <dt>Worked under</dt>
+              <dd>{project.contractors.join(' · ')}</dd>
+            </dl>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-band relationship-cta">
+    <div class="wrap">
+      <div>
+        <h2>Planning a similar project?</h2>
+        <p>Tell us about the site, power requirements and the work you need.</p>
+      </div>
+      <div class="relationship-actions">
+        <a class="button dark" href="/contact/">Prepare a project enquiry</a>
+        <a class="relationship-secondary" href="/commercial-partnership/">Commercial Partnership</a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<script>
+const form = document.querySelector<HTMLFormElement>('[data-project-filters]');
+const search = form?.querySelector<HTMLInputElement>('[name="query"]');
+const sector = form?.querySelector<HTMLSelectElement>('[name="sector"]');
+const count = document.querySelector<HTMLElement>('[data-project-count]');
+const empty = document.querySelector<HTMLElement>('[data-project-empty]');
+const records = Array.from(document.querySelectorAll<HTMLElement>('[data-project-sector]'), element => ({
+  element,
+  text: (element.textContent ?? '').toLowerCase().replace(/\s+/g, ' '),
+  sector: element.dataset.projectSector,
+}));
+
+if (form && search && sector && count && empty && records.length) {
+  const updateProjects = () => {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const selected = sector.value;
+    let visible = 0;
+    for (const record of records) {
+      const matches = (!selected || record.sector === selected) &&
+        terms.every(term => record.text.includes(term));
+      record.element.hidden = !matches;
+      if (matches) visible++;
+    }
+    count.textContent = visible + (visible === 1 ? ' project reference' : ' project references');
+    empty.hidden = visible !== 0;
+  };
+
+  form.hidden = false;
+  count.hidden = false;
+  form.addEventListener('input', updateProjects);
+  form.addEventListener('change', updateProjects);
+  form.addEventListener('reset', () => requestAnimationFrame(updateProjects));
+  form.addEventListener('submit', event => event.preventDefault());
+  updateProjects();
+}
+</script>

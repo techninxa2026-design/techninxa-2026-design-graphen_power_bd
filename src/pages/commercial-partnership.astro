@@ -1,0 +1,101 @@
+---
+import Site from '../layouts/Site.astro';
+import RelationshipHero from '../components/RelationshipHero.astro';
+import { company } from '../data/company';
+import { portfolioPhotos } from '../data/portfolio-photos';
+import { commercialPartners, partnerProjects } from '../data/project-references';
+
+const description = 'Graphene Power Engineering works with project owners, contractors and engineering teams on equipment supply, site installation and commissioning in Bangladesh.';
+const partnershipEmail = 'mailto:' + company.email + '?subject=' + encodeURIComponent('Commercial partnership enquiry');
+const support = [
+  {
+    title: 'Equipment supply',
+    text: 'Plan procurement for substations, switchgear, distribution boards, standby power and busbar trunking around the agreed equipment schedule.',
+    href: '/products/',
+    link: 'Browse the equipment catalogue',
+  },
+  {
+    title: 'Site delivery',
+    text: 'Coordinate mechanical and electrical installation with the lead contractor, including equipment interfaces and the sequence of work on site.',
+    href: '/products/turnkey-installation/',
+    link: 'Explore turnkey installation',
+  },
+  {
+    title: 'Testing and support',
+    text: 'Agree on testing and commissioning before handover. Discuss maintenance and troubleshooting for the equipment in service.',
+    href: '/services/',
+    link: 'Explore engineering services',
+  },
+];
+---
+
+<Site title="Commercial Partnership" description={description}>
+  <RelationshipHero page="Commercial Partnership" description={description} photo={portfolioPhotos.substationTesting}>
+    <Fragment slot="heading">Commercial <em>partnership</em></Fragment>
+    <a class="button" href={partnershipEmail}>Email us about a partnership</a>
+    <a class="relationship-secondary" href="#partner-projects">View project collaborations</a>
+  </RelationshipHero>
+
+  <section class="wrap relationship-section" id="partners" aria-labelledby="partners-title">
+    <div class="relationship-heading">
+      <h2 id="partners-title">Project partners</h2>
+      <p>Organisations named alongside Graphene Power Engineering in our project records.</p>
+    </div>
+    <ul class="partner-grid" role="list">
+      {commercialPartners.map(partner => (
+        <li>
+          <h3>{partner.name}</h3>
+          <p>{partner.scope}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap relationship-section" id="partner-projects" aria-labelledby="partner-projects-title">
+    <div class="relationship-heading">
+      <h2 id="partner-projects-title">Project collaborations</h2>
+      <p>What Graphene delivered and who led the work.</p>
+    </div>
+    <div class="collaboration-grid">
+      {partnerProjects.map(project => (
+        <article class="collaboration-card">
+          <p class="project-location">{project.location}</p>
+          <h3>{project.organisation}</h3>
+          <p>{project.scope}</p>
+          <dl class="project-contractors">
+            <dt>Worked under</dt>
+            <dd>{project.contractors?.join(' · ')}</dd>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap relationship-section" aria-labelledby="support-title">
+    <div class="relationship-heading">
+      <h2 id="support-title">How we can support your project</h2>
+    </div>
+    <div class="partnership-services">
+      {support.map(service => (
+        <article>
+          <h3>{service.title}</h3>
+          <p>{service.text}</p>
+          <a class="relationship-link" href={service.href}>{service.link}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-band relationship-cta">
+    <div class="wrap">
+      <div>
+        <h2>Discuss a partnership</h2>
+        <p>Share the project location, equipment schedule and planned installation window.</p>
+      </div>
+      <div class="relationship-actions">
+        <a class="button dark" href={partnershipEmail}>Email Graphene</a>
+        <a class="relationship-secondary" href="/clients/#completed-projects">View client projects</a>
+      </div>
+    </div>
+  </section>
+</Site>

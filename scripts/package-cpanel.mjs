@@ -25,11 +25,13 @@ const names=new Set(paths.map(rel));
 const required = [
   'index.html', '404.html', '.htaccess', 'robots.txt', 'sitemap.xml', 'theme.js',
   'navigation-bootstrap.js', 'favicon.ico', 'about/index.html', 'contact/index.html',
+  'commercial-partnership/index.html', 'clients/index.html',
   'services/index.html', 'solutions/index.html', 'resources/index.html',
   'products/index.html', 'products/gallery/index.html',
   'brand/graphene-icon.png', 'brand/graphene-logo-standard.png',
   'brand/graphene-logo-medium.png', 'brand/graphene-logo.png',
   '_astro/Site.BgmwTB33.css', '_astro/Site.BVIfO6HQ.css', '_astro/about.CF21wiN3.css',
+  '_astro/Site.eSMUNRJw.css', '_astro/about.B2zILbuO.css',
 ];
 for(const p of required)if(!names.has(p))fail('Missing required file: '+p);
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');

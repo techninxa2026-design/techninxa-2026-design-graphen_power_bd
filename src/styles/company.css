@@ -32,6 +32,8 @@
 }
 
 .header .nav > nav > a:hover,
+.header .nav > nav > a[aria-current="page"],
+.header .mobile-nav > a[aria-current="page"],
 .header .mega > summary:hover,
 .header .mega[open] > summary {
   background: var(--nav-hover);

@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
-import BrandLogo from '../components/BrandLogo.astro';
 import CompanyPhone from '../components/CompanyPhone.astro';
+import managingDirectorPortrait from '../assets/company/mir-md-golam-mustofa.jpg';
 import { company } from '../data/company';
 import { categoryUrl } from '../data/categories';
 
@@ -70,15 +70,27 @@ const stages = [
       <p class="profile-lead">Founded in Dhaka in {company.founded}, {company.name} supports industrial and commercial projects across Bangladesh.</p>
       <p>Our team works with clients planning new facilities, upgrading existing installations or adding equipment to an operating site. That can mean a new substation or generator, a solar system that works alongside existing supply, or testing on an electrical installation already in use.</p>
       <p>From our head office in {company.officeLocation}, we discuss project requirements, equipment selection and the scope of work. Our factory is in {company.factoryAddress[1]}.</p>
-    </div>
-    <aside class="leadership" aria-label="Company leadership">
-      <BrandLogo sizes="(max-width: 400px) 70vw, 290px" />
-      <div>
-        <p class="leadership-role">Proprietor &amp; CEO</p>
-        <strong>{company.proprietor}</strong>
-        <span>{company.proprietorQualification}</span>
+      <div class="capability-links">
+        <a href="/commercial-partnership/">Commercial Partnership</a>
+        <a href="/clients/">Clients and projects</a>
       </div>
-    </aside>
+    </div>
+    <figure class="leadership" aria-labelledby="leadership-name">
+      <img
+        src={managingDirectorPortrait.src}
+        alt={'Portrait of ' + company.leadership.name}
+        width={managingDirectorPortrait.width}
+        height={managingDirectorPortrait.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <p class="leadership-role">{company.leadership.title}</p>
+        <h3 id="leadership-name">{company.leadership.name}</h3>
+        <p class="leadership-qualification">{company.leadership.qualification}</p>
+        <p>He founded Graphene Power Engineering in {company.founded}. His engineering work spans 11 kV and 33 kV substations, busbar trunking and industrial power distribution.</p>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="wrap section about-section" id="capabilities" data-rail="Capabilities" aria-labelledby="capabilities-title">
@@ -168,21 +180,36 @@ const stages = [
 
   .leadership {
     display: grid;
-    align-content: center;
-    gap: clamp(1.1rem, 5vw, 3rem);
-    min-height: 240px;
-    padding: clamp(1.2rem, 4vw, 3.6rem);
+    grid-template-columns: minmax(105px, .76fr) minmax(0, 1.24fr);
+    align-items: center;
+    gap: clamp(.9rem, 2vw, 1.6rem);
+    min-width: 0;
+    margin: 0;
+    padding: clamp(.9rem, 2.5vw, 1.85rem);
     border-radius: 36px 36px 36px 9px;
     background: #fff;
     border: 1px solid var(--line);
     color: var(--ink);
   }
 
-  .leadership :global(.company-logo) { width: min(100%, 290px); border-radius: 0; }
-  .leadership > div { border-top: 1px solid var(--line); padding-top: .9rem; }
-  .leadership-role { margin: 0 0 .4rem; color: var(--blue); font: 700 .7rem/1.35 monospace; text-transform: uppercase; letter-spacing: .09em; }
-  .leadership strong { display: block; font-size: clamp(1.22rem, 2.25vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
-  .leadership span { display: block; margin-top: .45rem; color: var(--muted); font-size: .93rem; }
+  .leadership img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 20px 27px 20px 6px;
+  }
+
+  .leadership figcaption { min-width: 0; }
+  .leadership figcaption p { margin: .6rem 0 0; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+  .leadership figcaption .leadership-role {
+    margin: 0 0 .45rem;
+    color: var(--blue);
+    font-size: .82rem;
+    font-weight: 700;
+  }
+  .leadership h3 { margin: 0; font-size: clamp(1.12rem, 2.25vw, 1.95rem); line-height: 1.12; letter-spacing: -.035em; }
+  .leadership figcaption .leadership-qualification { margin-top: .42rem; color: var(--ink); font-weight: 700; }
 
   .about-section { border-top: 1px solid var(--line); }
   .capability-grid,
@@ -258,6 +285,11 @@ const stages = [
     .capability-grid,
     .location-grid,
     .project-stages { grid-template-columns: minmax(0, 1fr); }
-    .leadership { min-height: auto; }
+  }
+
+  @media (max-width: 420px) {
+    .leadership { grid-template-columns: minmax(0, 1fr); }
+    .leadership img { width: min(100%, 180px); justify-self: center; }
+    .leadership figcaption { text-align: center; }
   }
 </style>

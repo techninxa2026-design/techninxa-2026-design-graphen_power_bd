@@ -3,8 +3,11 @@ export const company = {
   "shortName": "GPE",
   "founded": 2014,
   "profile": "Founded in Dhaka in 2014, Graphene Power Engineering supports industrial and commercial projects in Bangladesh with power distribution equipment, standby generation, renewable energy systems and electromechanical engineering.",
-  "proprietor": "Engr. Mir Md. Golam Mustofa",
-  "proprietorQualification": "B.Sc. Engg. (EEE)",
+  "leadership": {
+    "name": "Engr. Mir Md. Golam Mustofa",
+    "title": "Managing Director",
+    "qualification": "B.Sc. Engg. (EEE)"
+  },
   "officeLocation": "Mirpur, Dhaka",
   "email": "mustofa@graphenepowerbd.com",
   "address": [
