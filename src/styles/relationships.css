@@ -1,0 +1,309 @@
+.page-head.relationship-hero {
+  padding-block: clamp(7.35rem, 11.6vw, 10.25rem) clamp(2.4rem, 6vw, 5rem);
+}
+
+.relationship-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.4rem, 5vw, 5.5rem);
+}
+
+.relationship-breadcrumb { color: var(--tone-d4e0f8, #d4e0f8); font-size: .9rem; }
+.relationship-breadcrumb a { text-underline-offset: .23em; }
+
+.relationship-hero h1 {
+  margin: clamp(1rem, 2.5vw, 2rem) 0 0;
+  font-size: clamp(2.55rem, 6vw, 6.3rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.relationship-hero h1 em { display: block; }
+.relationship-hero p { max-width: 58ch; line-height: 1.6; }
+
+.relationship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.25rem;
+}
+
+.relationship-actions .button { min-height: 44px; text-align: center; }
+
+.relationship-secondary,
+.relationship-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  overflow-wrap: anywhere;
+}
+
+.relationship-hero-photo {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  margin: 0;
+  padding: .55rem .55rem .8rem;
+  background: color-mix(in srgb, var(--night) 82%, var(--blue));
+  border: 1px solid #ffffff29;
+  border-radius: 36px 48px 36px 10px;
+}
+
+.relationship-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 27px 40px 27px 5px;
+}
+
+.relationship-hero-photo figcaption {
+  padding-inline: .55rem;
+  color: #e2e9f4;
+  font-size: .76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.relationship-hero-photo a { text-decoration: underline; text-underline-offset: .16em; }
+
+.relationship-section {
+  padding-block: clamp(2.4rem, 5.5vw, 4.8rem);
+  color: var(--ink);
+}
+
+.relationship-section + .relationship-section { border-top: 1px solid var(--line); }
+
+.relationship-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .65rem 2rem;
+  margin-bottom: 1.6rem;
+}
+
+.relationship-heading h2,
+.relationship-cta h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 4.15rem);
+  line-height: 1.03;
+  letter-spacing: -.058em;
+}
+
+.relationship-heading p,
+.relationship-cta p { max-width: 46ch; margin: 0; line-height: 1.55; }
+.relationship-heading p { color: var(--muted); }
+
+.partner-grid,
+.client-logo-grid {
+  display: grid;
+  gap: clamp(.6rem, 1.5vw, 1rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.partner-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+
+.partner-grid li {
+  padding: clamp(1rem, 2.35vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cyan);
+  border-radius: 19px 26px 22px 7px;
+  background: #fff;
+}
+
+.partner-grid h3,
+.collaboration-card h3,
+.partnership-services h3,
+.project-reference h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.partner-grid p,
+.partnership-services p,
+.project-reference p { margin: .65rem 0 0; line-height: 1.55; }
+.partner-grid p, .partnership-services p, .project-reference p { color: var(--muted); }
+
+.collaboration-grid,
+.partnership-services,
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(.8rem, 2vw, 1.4rem);
+}
+
+.collaboration-card {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  min-width: 0;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--cyan) 25%, var(--night));
+  border-radius: 26px 32px 26px 8px;
+  background: linear-gradient(145deg, var(--night), color-mix(in srgb, var(--night) 69%, var(--blue)));
+  color: #fff;
+}
+
+.collaboration-card p { margin: 0; color: #d9e4f3; line-height: 1.56; }
+
+.project-location { font-size: .86rem; font-weight: 700; }
+.collaboration-card .project-location { color: var(--cyan); }
+
+.project-contractors {
+  display: grid;
+  gap: .25rem;
+  padding-top: .78rem;
+  border-top: 1px solid var(--line);
+  margin: auto 0 0;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.project-contractors dt { font-weight: 700; }
+.project-contractors dd { margin: 0; overflow-wrap: anywhere; }
+.collaboration-card .project-contractors { border-color: #ffffff30; }
+.collaboration-card .project-contractors dt { color: var(--cyan); }
+
+.partnership-services article {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 1.15rem 0 0;
+  border-top: 2px solid var(--line);
+}
+
+.partnership-services p { flex: 1; }
+.relationship-link { color: var(--blue); }
+
+.client-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.client-logo {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .7rem;
+  min-width: 0;
+  min-height: 125px;
+  padding: .85rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px 24px 19px 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.client-mark {
+  display: block;
+  width: min(100%, 10.2rem);
+  height: 3.15rem;
+  overflow: hidden;
+}
+
+.client-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.client-logo-text { font-size: 1.04rem; color: var(--blue); }
+
+.project-filters:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .56fr) auto;
+  align-items: end;
+  gap: .7rem;
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 20px 27px 20px 7px;
+  background: #fff;
+}
+
+.project-filters label {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.project-filters input,
+.project-filters select,
+.project-filters button {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  padding: .6rem .72rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, #fff);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.project-filters input, .project-filters select { font-size: 1rem; font-weight: 400; }
+.project-filters button { background: var(--paper); font-size: .9rem; font-weight: 700; cursor: pointer; }
+.project-result-count { margin: .9rem 0; color: var(--muted); font-size: .92rem; }
+
+.project-no-results {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+
+.project-reference {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 2.35vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 22px 28px 22px 7px;
+  background: #fff;
+}
+
+.project-reference[hidden] { display: none; }
+.project-reference .project-sector { margin: 0 0 .6rem; color: var(--blue); font-size: .82rem; font-weight: 700; }
+.project-reference .project-location { margin-top: .45rem; }
+.project-reference .project-contractors { padding-top: .68rem; margin-top: .9rem; }
+.project-reference p, .collaboration-card p { overflow-wrap: anywhere; }
+
+.relationship-cta { color: var(--night); }
+.relationship-cta p { margin-top: .6rem; color: inherit; }
+
+@media (min-width: 560px) {
+  .client-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .client-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .client-logo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .relationship-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .relationship-hero p { margin-block: 1rem; }
+  .relationship-hero-photo img { aspect-ratio: 1.6; }
+}
+
+@media (max-width: 540px) {
+  .project-filters:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .relationship-actions { gap: .34rem .75rem; }
+}

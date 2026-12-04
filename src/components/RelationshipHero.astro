@@ -1,0 +1,37 @@
+---
+import '../styles/relationships.css';
+
+interface Props {
+  page: string;
+  description: string;
+  photo: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    credit: string;
+    source: string;
+    license: string;
+    licenseUrl: string;
+  };
+}
+
+const { page, description, photo } = Astro.props;
+---
+
+<section class="page-head relationship-hero" aria-labelledby="relationship-title">
+  <div class="wrap relationship-hero-inner">
+    <div class="relationship-hero-copy">
+      <div class="relationship-breadcrumb">
+        <a class="crumb" href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">{page}</span>
+      </div>
+      <h1 id="relationship-title"><slot name="heading" /></h1>
+      <p>{description}</p>
+      <div class="relationship-actions"><slot /></div>
+    </div>
+    <figure class="relationship-hero-photo">
+      <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" decoding="async" />
+      <figcaption>Reference photo · <a href={photo.source}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a></figcaption>
+    </figure>
+  </div>
+</section>
